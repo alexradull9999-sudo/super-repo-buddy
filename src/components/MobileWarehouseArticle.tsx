@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 import { useRef } from "react";
 
-import heroImage from "@/assets/mobile-warehouse-hero.jpg";
-import loadingImage from "@/assets/mobile-warehouse-loading.jpg";
-import networkImage from "@/assets/mobile-warehouse-network.jpg";
+const heroImage = "/containers/40.png";
+const loadingImage = "/containers/20.webp";
+const networkImage = "/containers/shokzam.webp";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/RefExpressApp";
 
@@ -252,8 +252,8 @@ export default function MobileWarehouseArticle() {
             <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
               <ScrollImage
                 src={loadingImage}
-                alt="Загрузка свежих продуктов в рефрижераторный контейнер"
-                className="aspect-[4/5] lg:aspect-[5/6]"
+                alt="20-футовый рефрижераторный контейнер на площадке"
+                className="aspect-[4/3]"
               />
               <motion.div
                 initial={reduceMotion ? undefined : "hidden"}
@@ -311,8 +311,8 @@ export default function MobileWarehouseArticle() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <ScrollImage
                 src={networkImage}
-                alt="Сеть мобильных холодильных складов у распределительного центра"
-                className="aspect-[4/3] lg:aspect-[16/8]"
+                alt="Рефрижераторный контейнер с холодильным агрегатом"
+                className="aspect-[4/3]"
               />
               <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-20">
                 <motion.h2
@@ -372,6 +372,7 @@ export default function MobileWarehouseArticle() {
               </div>
             </div>
           </section>
+          <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8"><h2 className="mb-8 text-3xl font-extrabold">Читайте также</h2><div className="grid gap-5 sm:grid-cols-2"><a href="/blog/pochemu-vybirayut-refkonteynery" className="overflow-hidden border border-border hover:border-primary"><img src="/containers/40.png" alt="40-футовый рефконтейнер Carrier на терминале" loading="lazy" className="h-48 w-full object-cover"/><div className="p-5"><p className="text-sm font-bold text-primary">Логистика</p><h3 className="mt-2 text-xl font-bold">Почему бизнес выбирает рефконтейнеры вместо капитального склада</h3></div></a><a href="/blog/refkonteynery-dlya-ryby-i-moreproduktov" className="overflow-hidden border border-border hover:border-primary"><img src="/containers/20.webp" alt="20-футовый рефрижераторный контейнер" loading="lazy" className="h-48 w-full object-cover"/><div className="p-5"><p className="text-sm font-bold text-primary">Рыбная промышленность</p><h3 className="mt-2 text-xl font-bold">Рефконтейнеры для хранения рыбы и морепродуктов: преимущества для оптового бизнеса</h3></div></a><a href="/blog/sobstvennyy-morozilnyy-sklad-za-mesyats" className="overflow-hidden border border-border hover:border-primary"><img src="/containers/shokzam.webp" alt="Рефконтейнер с холодильным оборудованием" loading="lazy" className="h-48 w-full object-cover"/><div className="p-5"><p className="text-sm font-bold text-primary">Морозильные склады</p><h3 className="mt-2 text-xl font-bold">Собственный морозильный склад за месяц: как перейти от аренды к покупке</h3></div></a><a href="/blog/hranenie-urozhaya-v-refkonteynerah" className="overflow-hidden border border-border hover:border-primary"><img src="/containers/40.png" alt="Рефрижераторный контейнер для сезонного хранения продукции" loading="lazy" className="h-48 w-full object-cover"/><div className="p-5"><p className="text-sm font-bold text-primary">Сельское хозяйство</p><h3 className="mt-2 text-xl font-bold">Хранение урожая в рефконтейнерах: решение для фермеров и агрохолдингов</h3></div></a></div></section>
         </article>
       </main>
 
