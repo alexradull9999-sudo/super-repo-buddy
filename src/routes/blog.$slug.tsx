@@ -9,8 +9,8 @@ const articles = [
     "slug": "pochemu-vybirayut-refkonteynery",
     "title": "Почему бизнес выбирает рефконтейнеры вместо капитального склада",
     "description": "Когда рефрижераторный контейнер выгоднее капитального склада: сравнение затрат, масштабирование и организация мобильных точек хранения.",
-    "image": "/containers/40.png",
-    "alt": "40-футовый рефконтейнер Carrier на терминале",
+    "image": "https://refexpress.ru/wp-content/uploads/2023/04/40HC-ISO-standard-reefer-container-2.jpg",
+    "alt": "40-футовый рефконтейнер Carrier PrimeLine",
     "category": "Логистика",
     "intro": "Холодный склад нужен бизнесу не всегда на одном месте и не всегда в одном объёме. Если спрос меняется по сезонам, строительство может оказаться избыточной инвестицией. Рефконтейнер позволяет увеличить холодильные мощности отдельно от производственных помещений.",
     "sections": [
@@ -71,16 +71,16 @@ const articles = [
     ],
     "pictures": [
       [
-        "/containers/20.webp",
-        "20-футовый контейнер на площадке"
+        "https://refexpress.ru/wp-content/uploads/2023/04/20RF-2-1024x768-2.jpg",
+        "20-футовый Carrier PrimeLine"
       ],
       [
-        "/containers/shokzam.webp",
-        "Холодильный агрегат рефконтейнера"
+        "https://refexpress.ru/wp-content/uploads/2025/02/kompressor-1.jpg",
+        "Компрессор рефрижераторной установки Carrier"
       ],
       [
-        "/containers/40.png",
-        "Партия рефрижераторных контейнеров на терминале"
+        "https://refexpress.ru/wp-content/uploads/2023/04/20170322_154455-1024x576-3.jpg",
+        "Рефконтейнер Carrier PrimeLine, вид корпуса"
       ]
     ],
     "example": [
@@ -92,8 +92,8 @@ const articles = [
     "slug": "refkonteynery-dlya-ryby-i-moreproduktov",
     "title": "Рефконтейнеры для хранения рыбы и морепродуктов: преимущества для оптового бизнеса",
     "description": "Как организовать температурное хранение рыбы и морепродуктов, выбрать рефконтейнер и снизить логистические издержки.",
-    "image": "/containers/20.webp",
-    "alt": "20-футовый рефрижераторный контейнер",
+    "image": "https://refexpress.ru/wp-content/uploads/2023/04/6-1-1024x768-1.jpg",
+    "alt": "20-футовый Thermo King Magnum Plus",
     "category": "Рыбная промышленность",
     "intro": "В рыбном бизнесе холодильная инфраструктура напрямую влияет на товарные потери и стабильность поставок. Контейнерный склад помогает разместить охлаждённую или замороженную продукцию ближе к точкам приёмки, переработки и отгрузки.",
     "sections": [
@@ -154,16 +154,16 @@ const articles = [
     ],
     "pictures": [
       [
-        "/ribniy.png",
-        "Решения для рыбной промышленности"
+        "https://refexpress.ru/wp-content/uploads/2023/04/IMG_3666-1024x768-1.jpg",
+        "Thermo King Magnum Plus: детальный вид контейнера"
       ],
       [
-        "/containers/40.png",
-        "40-футовый рефконтейнер на терминале"
+        "https://refexpress.ru/wp-content/uploads/2023/04/40HC-standard-reefer-container-5.jpg",
+        "40-футовый рефконтейнер Carrier PrimeLine"
       ],
       [
-        "/containers/shokzam.webp",
-        "Контейнер с холодильным агрегатом"
+        "https://refexpress.ru/wp-content/uploads/2023/04/IMG_3675-1024x768-1.jpg",
+        "Thermo King Magnum Plus: фото из каталога"
       ]
     ],
     "example": [
@@ -175,8 +175,8 @@ const articles = [
     "slug": "sobstvennyy-morozilnyy-sklad-za-mesyats",
     "title": "Собственный морозильный склад за месяц: как перейти от аренды к покупке",
     "description": "План запуска собственного морозильного склада из рефконтейнеров: расчёт объёма, подготовка площадки, поставка и ввод в эксплуатацию.",
-    "image": "/containers/shokzam.webp",
-    "alt": "Рефконтейнер с холодильным оборудованием",
+    "image": "https://refexpress.ru/wp-content/uploads/2025/02/1-1.jpg",
+    "alt": "Рефконтейнер Carrier APRU5819040",
     "category": "Морозильные склады",
     "intro": "Для компании с регулярным оборотом замороженной продукции постоянная аренда холодильных площадей становится заметной статьёй расходов. Собственный склад из контейнеров может быть альтернативой капитальному строительству. Месяц — ориентир для планирования при наличии подходящего оборудования и готовой площадки, а не гарантированный срок.",
     "sections": [
@@ -237,16 +237,16 @@ const articles = [
     ],
     "pictures": [
       [
-        "/containers/40.png",
-        "Поставка рефрижераторных контейнеров"
+        "https://refexpress.ru/wp-content/uploads/2023/04/40HC-3-4.jpg",
+        "40-футовый Carrier PrimeLine: фото из каталога"
       ],
       [
-        "/containers/20.webp",
-        "Компактная холодильная камера"
+        "https://refexpress.ru/wp-content/uploads/2025/02/kondensator.jpg",
+        "Конденсатор холодильной установки Carrier"
       ],
       [
-        "/containers/shokzam.webp",
-        "Холодильная установка контейнера"
+        "https://refexpress.ru/wp-content/uploads/2023/04/20170322_154558-1024x576-9.jpg",
+        "40-футовый рефрижераторный контейнер Carrier"
       ]
     ],
     "example": [
@@ -258,8 +258,8 @@ const articles = [
     "slug": "hranenie-urozhaya-v-refkonteynerah",
     "title": "Хранение урожая в рефконтейнерах: решение для фермеров и агрохолдингов",
     "description": "Как фермерским хозяйствам организовать сезонное холодное хранение овощей, фруктов и ягод с помощью рефрижераторных контейнеров.",
-    "image": "/containers/40.png",
-    "alt": "Рефрижераторный контейнер для сезонного хранения продукции",
+    "image": "https://refexpress.ru/wp-content/uploads/2023/04/IMG20200420092550-1024x768-1.jpg",
+    "alt": "20-футовый Carrier PrimeLine",
     "category": "Сельское хозяйство",
     "intro": "Во время уборочной кампании объём продукции увеличивается быстрее, чем возможности её реализации. Если холодильных площадей недостаточно, хозяйству приходится продавать урожай сразу или отправлять его на удалённые склады. Модульное хранение позволяет гибко наращивать мощности рядом с местом сбора.",
     "sections": [
@@ -320,16 +320,16 @@ const articles = [
     ],
     "pictures": [
       [
-        "/yagodi.png",
-        "Решения для хранения сельскохозяйственной продукции"
+        "https://refexpress.ru/wp-content/uploads/2023/04/IMG_3664-1024x768-1.jpg",
+        "Рефконтейнер Thermo King Magnum Plus"
       ],
       [
-        "/containers/20.webp",
-        "Контейнер для отдельных партий"
+        "https://refexpress.ru/wp-content/uploads/2023/04/20RF-ISO-1024x768-6.jpg",
+        "Carrier PrimeLine: фото из каталога"
       ],
       [
-        "/containers/40.png",
-        "Рефконтейнеры на складской площадке"
+        "https://refexpress.ru/wp-content/uploads/2023/04/40HC-ISO-standard-reefer-container-1-11.jpg",
+        "40-футовый Carrier PrimeLine"
       ]
     ],
     "example": [
@@ -340,7 +340,7 @@ const articles = [
 ];
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => { const article = articles.find(a => a.slug === params.slug); if (!article) throw notFound(); return article; },
-  head: ({ loaderData: a }) => { if (!a) return {}; const url = "https://ref-express.site/blog/" + a.slug; const image = "https://ref-express.site" + a.image; return { meta: [{title: a.title + " — РефЭкспресс"}, {name:"description",content:a.description}, {property:"og:title",content:a.title}, {property:"og:description",content:a.description}, {property:"og:type",content:"article"}, {property:"og:url",content:url}, {property:"og:image",content:image}], links:[{rel:"canonical",href:url}], scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:a.title,description:a.description,image,mainEntityOfPage:url,inLanguage:"ru-RU",author:{"@type":"Organization",name:"РефЭкспресс"},publisher:{"@type":"Organization",name:"РефЭкспресс"}})}] }; },
+  head: ({ loaderData: a }) => { if (!a) return {}; const url = "https://ref-express.site/blog/" + a.slug; const image = a.image.startsWith("https://") ? a.image : "https://ref-express.site" + a.image; return { meta: [{title: a.title + " — РефЭкспресс"}, {name:"description",content:a.description}, {property:"og:title",content:a.title}, {property:"og:description",content:a.description}, {property:"og:type",content:"article"}, {property:"og:url",content:url}, {property:"og:image",content:image}], links:[{rel:"canonical",href:url}], scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:a.title,description:a.description,image,mainEntityOfPage:url,inLanguage:"ru-RU",author:{"@type":"Organization",name:"РефЭкспресс"},publisher:{"@type":"Organization",name:"РефЭкспресс"}})}] }; },
   component: Article,
 });
 const icons = [Move, Coins, Clock3, ShieldCheck];
