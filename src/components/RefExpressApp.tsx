@@ -9,6 +9,7 @@ import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps
 
 import { sendTelegramNotification } from '@/lib/telegram.functions';
 import { sendAmoLead } from '@/lib/amocrm.functions';
+import { sendMakeLead, type MakeLead } from '@/lib/make.functions';
 
 // --- Components ---
 
@@ -18,27 +19,6 @@ const sendTelegramMessage = async (text: string) => {
   } catch (error) {
     console.error('Error sending message to Telegram:', error);
   }
-};
-
-const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/5r6wxgf3i5750sdcv4kn7nrpfza3l55u';
-
-const buildLeadText = (payload: Record<string, unknown>) => {
-  const lines: string[] = [];
-  lines.push('🆕 Новая заявка с сайта РефЭкспресс');
-  lines.push('');
-  if (payload.source) lines.push(`Источник: ${payload.source}`);
-  if (payload.name) lines.push(`Имя/тип: ${payload.name}`);
-  if (payload.phone) lines.push(`Телефон: ${payload.phone}`);
-  if (payload.messenger) lines.push(`Мессенджер: ${payload.messenger}`);
-  if (payload.message) lines.push(`Сообщение: ${payload.message}`);
-  if (payload.answers && typeof payload.answers === 'object') {
-    lines.push('');
-    lines.push('Ответы квиза:');
-    for (const [k, v] of Object.entries(payload.answers as Record<string, unknown>)) {
-      lines.push(`• ${k}: ${v}`);
-    }
-  }
-  return lines.join('\n');
 };
 
 const YM_COUNTER_ID = 19076140;
@@ -111,26 +91,13 @@ const sendAmoCrmLead = async (phone: string, comment: string) => {
   }
 };
 
-const sendWebhookLead = async (payload: Record<string, unknown>) => {
+const sendWebhookLead = async (payload: Omit<MakeLead, 'pageUrl'>) => {
   try {
-    const enriched = {
-      ...payload,
-      submittedAt: new Date().toISOString(),
-      pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-    };
-    await fetch(MAKE_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...enriched,
-        text: buildLeadText(enriched),
-      }),
-    });
+    await sendMakeLead({ data: { ...payload, pageUrl: window.location.href } });
   } catch (err) {
     console.error('Error sending webhook to Make:', err);
   }
 };
-
 
 const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const [phone, setPhone] = useState('');
@@ -566,8 +533,7 @@ type HeroCopy = { title: React.ReactNode; subtitle: string };
 const HERO_DEFAULT: HeroCopy = {
   title: (
     <>
-      Аренда и продажа рефконтейнеров с гарантией температуры{' '}
-      <span className="text-[#00AEEF]">до -60°C</span>
+      Рефконтейнеры со скидкой <span className="text-[#00AEEF]">до 20%</span>, ГАРАНТИЕЙ технического состояния.
     </>
   ),
   subtitle:
@@ -644,13 +610,8 @@ const useHeroCopy = (): HeroCopy => {
   return copy;
 };
 
-const Hero = () => {
+const Hero = ({ onOpenCatalog }: { onOpenCatalog: () => void }) => {
   const heroCopy = useHeroCopy();
-  const offer = useOfferVariant();
-  const scrollToQuiz = () => {
-    document.getElementById('quiz-section')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
 
   return (
     <section className="relative bg-[#F4F7F9] pt-16 pb-24 overflow-hidden">
@@ -683,12 +644,12 @@ const Hero = () => {
               className="flex flex-col sm:flex-row gap-4 mb-12"
             >
               <button 
-                onClick={scrollToQuiz}
+                onClick={onOpenCatalog}
                 className="relative group overflow-hidden bg-[#004A99] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-[#004A99]/30 hover:shadow-[#004A99]/50 transition-all"
               >
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
                 <span className="relative flex items-center justify-center gap-2">
-                  {offer.text}
+                  Получить каталог
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
@@ -1736,7 +1697,7 @@ export default function RefExpressApp() {
       <TemperatureIndicator />
       <Header onOpenModal={openContactModal} />
       <main>
-        <Hero />
+        <Hero onOpenCatalog={openCatalogModal} />
         <Catalog onOpenModal={openContactModal} />
         <Quiz />
         <Trust onOpenContactModal={openContactModal} />
@@ -1754,4 +1715,3 @@ export default function RefExpressApp() {
     </div>
   );
 }
-
