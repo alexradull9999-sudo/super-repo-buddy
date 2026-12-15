@@ -38,8 +38,13 @@ export function campaignForSubmission(): Campaign {
   }
 }
 
-export function amoAttribution(campaign: Campaign, pathname: string) {
-  const page = new URL("https://ref-express.site/");
+export function amoAttribution(
+  campaign: Campaign,
+  pathname: string,
+  visit = "",
+  origin: "https://ref-express.site/" | "https://refexpress.pro/" = "https://ref-express.site/",
+) {
+  const page = new URL(origin);
   page.pathname = pathname;
   const tags: Record<string, string>[] = [];
   for (const name of UTM_NAMES) {
@@ -48,6 +53,7 @@ export function amoAttribution(campaign: Campaign, pathname: string) {
     page.searchParams.set("utm_" + name, value);
     tags.push({ ["UTM_" + name.toUpperCase()]: value });
   }
+  if (/^[1-9]\d{0,19}$/.test(visit)) tags.push({ ROISTAT: visit });
   // The native amoForms client encodes tracking fields in the utm cookie.
   const cookie = tags.length ? "utm=" + encodeURIComponent(JSON.stringify(tags)) : "";
   return { page: page.href, cookie };

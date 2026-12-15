@@ -62,7 +62,7 @@ const submitAmoLead = createServerFn({ method: "POST" })
         data_source: "form",
       }));
     }
-    const { page, cookie } = amoAttribution(data.campaign, data.pathname);
+    const { page, cookie } = amoAttribution(data.campaign, data.pathname, data.roistatVisit);
     body.append(
       "user_origin",
       JSON.stringify({
