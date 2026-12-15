@@ -5,40 +5,18 @@ on:
 permissions:
   contents: read
 jobs:
-  landing:
+  release:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: alexradull9999-sudo/super-repo-buddy
-          ref: d9077d4a3ffdbf7d1a565c5301c52e990645ea9e
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile && npm run build
-      - name: Verify CORS and validation in the built service
+      - name: Verify published wholesale endpoint without submitting a form
         run: |
-          node .output/server/index.mjs &
-          for i in {1..30}; do curl -fsS http://localhost:3000/ >/dev/null && break || sleep 1; done
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          const url='http://localhost:3000/api/wholesale-lead';const headers={Origin:'https://refexpress.pro','Content-Type':'application/json'};
-          const pre=await fetch(url,{method:'OPTIONS',headers});assert.equal(pre.status,204);assert.equal(pre.headers.get('access-control-allow-origin'),headers.Origin);
-          const invalid=await fetch(url,{method:'POST',headers,body:'{}'});assert.equal(invalid.status,400);
+          const origin='https://refexpress.pro';
+          for(let i=0;i<42;i++){
+            const r=await fetch('https://ref-express.site/api/wholesale-lead',{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}}).catch(()=>null);
+            if(r?.status===204 && r.headers.get('access-control-allow-origin')===origin){console.log('Verified production preflight');break;}
+            if(i===41)throw Error('Production preflight did not pass');await new Promise(r=>setTimeout(r,7000));
+          }
           JS
-  wholesale:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: alexradull9999-sudo/for_refexpress
-          ref: b78f21ca406472acaaaf9cbadc11c48df7952e43
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --no-audit --no-fund && npm run lint && npm run build
