@@ -1,0 +1,49 @@
+name: Verify amoCRM form encoding
+on:
+  push:
+    branches: [refexpress/utm-contract-check]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Install browser test driver
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - name: Compare the public form's outbound UTM encoding without submitting a lead
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { chromium } from "playwright-core";
+          const browser = await chromium.launch({ channel: "chrome", headless: true });
+          try {
+            const context = await browser.newContext({ serviceWorkers: "block" });
+            let resolvePayload;
+            const captured = new Promise(resolve => { resolvePayload = resolve; });
+            await context.route("**/*", async route => {
+              const request = route.request();
+              if (["GET", "HEAD"].includes(request.method())) return route.continue();
+              const queue = new URL(request.url()).pathname === "/queue/add";
+              // Do not transmit any submission or analytics POST during this test.
+              if (queue) {
+                const body = new Response(request.postDataBuffer(), { headers: { "content-type": request.headers()["content-type"] } });
+                const fields = await body.formData();
+                resolvePayload(Array.from(fields).filter(([k,v]) => /utm/i.test(k) || String(v).includes("fixture_")));
+              }
+              return route.fulfill({status: 200, contentType: "application/json", body: '{"success":true}'});
+            });
+            const page = await context.newPage();
+            const url = new URL("https://forms.amo-forms.ru/rztwxrl");
+            for (const key of ["source","medium","campaign","content","term"]) url.searchParams.set("utm_" + key, "fixture_" + key);
+            await page.goto(url.href, { waitUntil: "domcontentloaded" });
+            const frame = page.frameLocator("iframe[name='amoforms_iframe_1735910']");
+            await frame.locator("input[type=tel]").fill("9123456789");
+            await frame.getByRole("button", {name: "Отправить"}).click();
+            const data = await Promise.race([captured,new Promise((_,reject)=>setTimeout(()=>reject(Error("No local form payload captured")),18000))]);
+            assert.ok(data.length, "No tracking values produced");
+            console.log("UTM_CONTRACT",JSON.stringify(data.map(([k,v]) => [k,String(v).slice(0,1100)])));
+          } finally {
+            await browser.close();
+          }
+          JS
