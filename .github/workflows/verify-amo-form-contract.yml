@@ -5,25 +5,30 @@ on:
 permissions:
   contents: read
 jobs:
-  capture:
+  landing:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
-      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
-      - name: Read native form attribution without submitting
-        run: |
-          node --input-type=module <<'JS'
-          import { chromium } from 'playwright-core';
-          const browser=await chromium.launch({channel:'chrome'});
-          try {
-            const src=await (await fetch('https://forms.amo-forms.ru/forms/assets/js/amoforms.js')).text();const i=src.indexOf('window.roistat.getVisit');console.log('GA_WIRE',src.slice(i,i+2000));for(const form of ['rztwxrl','rztmmvv']) {
-              const p=await browser.newPage();
-              await p.addInitScript(()=>{window.roistat={getVisit:()=>123456};});
-              await p.route('**/queue/add',r=>r.abort());
-              await p.goto('https://forms.amo-forms.ru/'+form+'?utm_source=fixture&utm_medium=test');
-              const fr=p.frameLocator('iframe'); await fr.locator('input[type=tel]').waitFor();
-              console.log('NATIVE',form,await p.locator('iframe').evaluate(e=>{const d=JSON.parse(decodeURIComponent(new URL(e.src).hash.slice(1)));return {ga:d.ga,utm:d.utm};}),await fr.locator('input[type=hidden]').evaluateAll(es=>es.map(e=>e.name).filter(n=>/ga|istat|utm/.test(n))));
-              await fr.locator("#ga").evaluate(e=>new Promise(resolve=>{const limit=Date.now()+9000;const tick=()=>e.value.includes("123456")||Date.now()>limit?resolve():setTimeout(tick,200);tick()}));const htmlInputs=await fr.locator('[name=ga],#ga').evaluateAll(es=>es.map(e=>[e.tagName,e.name,e.value]));console.log('ANALYTICS_INPUT',form,JSON.stringify(htmlInputs));await p.close();
-            }
-          } finally {await browser.close();}
-          JS
+      - uses: actions/checkout@v4
+        with:
+          repository: alexradull9999-sudo/super-repo-buddy
+          ref: 2b68bd853b0727914ed288ec62ace8cc95c73c26
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile && npm run build
+  wholesale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: alexradull9999-sudo/for_refexpress
+          ref: 78067abab43dc459cdaf9caab39c627192f4f7f0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund && npm run lint && npm run build
