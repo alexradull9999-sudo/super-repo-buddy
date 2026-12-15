@@ -24,7 +24,8 @@ jobs:
             await context.route("**/*", async route => {
               const request = route.request();
               if (["GET", "HEAD"].includes(request.method())) return route.continue();
-              const queue = new URL(request.url()).pathname === "/queue/add";
+              console.log("LOCAL_WRITE", new URL(request.url()).pathname);
+              const queue = new URL(request.url()).pathname.includes("/queue/add");
               // Do not transmit any submission or analytics POST during this test.
               if (queue) {
                 const body = new Response(request.postDataBuffer(), { headers: { "content-type": request.headers()["content-type"] } });
@@ -34,11 +35,22 @@ jobs:
               return route.fulfill({status: 200, contentType: "application/json", body: '{"success":true}'});
             });
             const page = await context.newPage();
+            page.on("response", async response => {
+              if (new URL(response.url()).pathname.endsWith("/amoforms_iframe.js")) {
+                const source = await response.text();
+                const parts = [...source.matchAll(/.{0,100}utm.{0,145}/gi)].map(m=>m[0]);
+                console.log("NATIVE_UTM_SCHEMA", JSON.stringify(parts.slice(0,26)));
+              }
+            });
             const url = new URL("https://forms.amo-forms.ru/rztwxrl");
             for (const key of ["source","medium","campaign","content","term"]) url.searchParams.set("utm_" + key, "fixture_" + key);
             await page.goto(url.href, { waitUntil: "domcontentloaded" });
             const frame = page.frameLocator("iframe[name='amoforms_iframe_1735910']");
-            await frame.locator("input[type=tel]").fill("9123456789");
+            const tel = frame.locator("input[type=tel]");
+            await tel.click();
+            await tel.pressSequentially("9123456789", {delay:45});
+            await frame.getByRole("textbox",{name:"Комментарий"}).fill("Local integration fixture");
+            console.log("PHONE_SHAPE",(await tel.inputValue()).replace(/\d/g, "#"));
             await frame.getByRole("button", {name: "Отправить"}).click();
             const data = await Promise.race([captured,new Promise((_,reject)=>setTimeout(()=>reject(Error("No local form payload captured")),18000))]);
             assert.ok(data.length, "No tracking values produced");
