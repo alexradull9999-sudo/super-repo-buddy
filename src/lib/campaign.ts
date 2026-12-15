@@ -1,4 +1,4 @@
-const UTM_NAMES = ["source", "medium", "campaign", "content", "term"] as const;
+const UTM_NAMES = ["source", "medium", "content", "campaign", "term"] as const;
 type UtmName = (typeof UTM_NAMES)[number];
 export type Campaign = Partial<Record<UtmName, string>>;
 

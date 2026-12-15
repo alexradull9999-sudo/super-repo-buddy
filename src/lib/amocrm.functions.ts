@@ -38,9 +38,6 @@ const submitAmoLead = createServerFn({ method: "POST" })
     body.append(AMO_PHONE_FIELD, data.phone);
     body.append(AMO_NOTE_FIELD, data.comment);
     const { page, cookie } = amoAttribution(data.campaign, data.pathname);
-    if (cookie) {
-      body.append("ga", JSON.stringify({ ga: {}, utm: data.campaign, data_source: "form" }));
-    }
     body.append(
       "user_origin",
       JSON.stringify({
@@ -50,7 +47,7 @@ const submitAmoLead = createServerFn({ method: "POST" })
       }),
     );
 
-    const response = await fetch("https://forms.amocrm.ru/queue/add", {
+    const response = await fetch("https://forms.amo-forms.ru/queue/add", {
       method: "POST",
       headers: cookie ? { Cookie: cookie } : undefined,
       body,
