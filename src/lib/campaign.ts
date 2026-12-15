@@ -1,4 +1,4 @@
-const UTM_NAMES = ["source", "medium", "campaign", "content", "term"] as const;
+const UTM_NAMES = ["source", "medium", "content", "campaign", "term"] as const;
 type UtmName = (typeof UTM_NAMES)[number];
 export type Campaign = Partial<Record<UtmName, string>>;
 
@@ -38,19 +38,17 @@ export function campaignForSubmission(): Campaign {
   }
 }
 
-const DEAL_FIELD_IDS: Record<UtmName, number> = {
-  source: 579109, medium: 579111, campaign: 579113, term: 579115, content: 579117,
-};
-
-export function addCampaignToForm(body: FormData, campaign: Campaign, pathname: string): string {
+export function amoAttribution(campaign: Campaign, pathname: string) {
   const page = new URL("https://ref-express.site/");
   page.pathname = pathname;
+  const tags: Record<string, string>[] = [];
   for (const name of UTM_NAMES) {
     const value = campaign[name];
     if (!value) continue;
-    body.append("utm[" + name + "]", value);
-    body.append("fields[" + DEAL_FIELD_IDS[name] + "_2]", value);
     page.searchParams.set("utm_" + name, value);
+    tags.push({ ["UTM_" + name.toUpperCase()]: value });
   }
-  return page.href;
+  // The native amoForms client encodes tracking fields in the utm cookie.
+  const cookie = tags.length ? "utm=" + encodeURIComponent(JSON.stringify(tags)) : "";
+  return { page: page.href, cookie };
 }

@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { addCampaignToForm, campaignForSubmission, cleanCampaign, type Campaign } from "./campaign";
+import { amoAttribution, campaignForSubmission, cleanCampaign, type Campaign } from "./campaign";
 
 const AMO_FORM_ID = "1735910";
 const AMO_FORM_HASH = "103ca50e57e1c0cf00fe542d12655e0d";
@@ -37,7 +37,7 @@ const submitAmoLead = createServerFn({ method: "POST" })
     body.append("hash", AMO_FORM_HASH);
     body.append(AMO_PHONE_FIELD, data.phone);
     body.append(AMO_NOTE_FIELD, data.comment);
-    const page = addCampaignToForm(body, data.campaign, data.pathname);
+    const { page, cookie } = amoAttribution(data.campaign, data.pathname);
     body.append(
       "user_origin",
       JSON.stringify({
@@ -47,8 +47,9 @@ const submitAmoLead = createServerFn({ method: "POST" })
       }),
     );
 
-    const response = await fetch("https://forms.amocrm.ru/queue/add", {
+    const response = await fetch("https://forms.amo-forms.ru/queue/add", {
       method: "POST",
+      headers: cookie ? { Cookie: cookie } : undefined,
       body,
     });
 
