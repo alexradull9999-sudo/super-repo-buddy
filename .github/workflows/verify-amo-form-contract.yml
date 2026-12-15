@@ -24,13 +24,19 @@ jobs:
             await context.route("**/*", async route => {
               const request = route.request();
               if (["GET", "HEAD"].includes(request.method())) return route.continue();
-              console.log("LOCAL_WRITE", new URL(request.url()).pathname);
+              console.log("LOCAL_WRITE", new URL(request.url()).host, new URL(request.url()).pathname);
               const queue = new URL(request.url()).pathname.includes("/queue/add");
               // Do not transmit any submission or analytics POST during this test.
               if (queue) {
                 const body = new Response(request.postDataBuffer(), { headers: { "content-type": request.headers()["content-type"] } });
                 const fields = await body.formData();
-                resolvePayload(Array.from(fields).filter(([k,v]) => /utm/i.test(k) || String(v).includes("fixture_")));
+                const wire = (await request.allHeaders()).cookie || "";
+                const cookie = wire.split(/;\s*/).find(c=>c.startsWith("utm="));
+                const cookieJar = (await context.cookies()).filter(c=>c.name==="utm");
+                const value = cookie ? decodeURIComponent(cookie.slice(4)) : "";
+                console.log("NATIVE_COOKIE",JSON.stringify(cookieJar.map(c=>[c.domain,decodeURIComponent(c.value)])));
+                console.log("NATIVE_SENT_COOKIE",value);
+                resolvePayload([["utm",value],...Array.from(fields).filter(([k,v]) => /utm|^ga$/i.test(k))]);
               }
               return route.fulfill({status: 200, contentType: "application/json", body: '{"success":true}'});
             });
