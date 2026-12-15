@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 4
     steps:
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
-      - name: Read native form attribution without submitting
+      - name: Check enabled analytics on both native forms without submitting
         run: |
           node --input-type=module <<'JS'
           import { chromium } from 'playwright-core';
