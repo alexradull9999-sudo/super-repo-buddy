@@ -7,14 +7,23 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Inspect public amoForms tracking contract
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - name: Read native form attribution without submitting
         run: |
           node --input-type=module <<'JS'
-          for(const url of ['https://forms.amo-forms.ru/forms/assets/js/amoforms.js','https://forms.amo-forms.ru/forms/assets/js/amoforms_iframe.js','https://cloud.roistat.com/dist/module.js']) {
-            const res=await fetch(url);const src=await res.text();console.log('ASSET',url,res.status,src.length);
-            const pattern=url.includes('cloud.roistat')?/amoforms|amo_form/gi:/roistat|data_source|user_origin.{0,12}roistat/gi;
-            for(const m of [...src.matchAll(pattern)].slice(0,24)) console.log('CONTRACT',src.slice(Math.max(0,m.index-140),m.index+230));
-          }
+          import { chromium } from 'playwright-core';
+          const browser=await chromium.launch({channel:'chrome'});
+          try {
+            for(const form of ['rztwxrl','rztmmvv']) {
+              const p=await browser.newPage();
+              await p.addInitScript(()=>{window.roistat={getVisit:()=>123456};});
+              await p.route('**/queue/add',r=>r.abort());
+              await p.goto('https://forms.amo-forms.ru/'+form+'?utm_source=fixture&utm_medium=test');
+              const fr=p.frameLocator('iframe'); await fr.locator('input[type=tel]').waitFor();
+              console.log('NATIVE',form,await p.locator('iframe').evaluate(e=>{const d=JSON.parse(decodeURIComponent(new URL(e.src).hash.slice(1)));return {ga:d.ga,utm:d.utm};}),await fr.locator('input[type=hidden]').evaluateAll(es=>es.map(e=>e.name).filter(n=>/ga|istat|utm/.test(n))));
+              await p.close();
+            }
+          } finally {await browser.close();}
           JS
