@@ -23,7 +23,7 @@ jobs:
               await p.goto('https://forms.amo-forms.ru/'+form+'?utm_source=fixture&utm_medium=test');
               const fr=p.frameLocator('iframe'); await fr.locator('input[type=tel]').waitFor();
               console.log('NATIVE',form,await p.locator('iframe').evaluate(e=>{const d=JSON.parse(decodeURIComponent(new URL(e.src).hash.slice(1)));return {ga:d.ga,utm:d.utm};}),await fr.locator('input[type=hidden]').evaluateAll(es=>es.map(e=>e.name).filter(n=>/ga|istat|utm/.test(n))));
-              const htmlInputs=await fr.locator('[name=ga],#ga').evaluateAll(es=>es.map(e=>[e.tagName,e.name,e.value]));console.log('ANALYTICS_INPUT',form,JSON.stringify(htmlInputs));await p.close();
+              await fr.locator("#ga").evaluate(e=>new Promise(resolve=>{const limit=Date.now()+9000;const tick=()=>e.value.includes("123456")||Date.now()>limit?resolve():setTimeout(tick,200);tick()}));const htmlInputs=await fr.locator('[name=ga],#ga').evaluateAll(es=>es.map(e=>[e.tagName,e.name,e.value]));console.log('ANALYTICS_INPUT',form,JSON.stringify(htmlInputs));await p.close();
             }
           } finally {await browser.close();}
           JS
